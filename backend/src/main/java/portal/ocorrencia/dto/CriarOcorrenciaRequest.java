@@ -32,6 +32,8 @@ public record CriarOcorrenciaRequest(
         @DecimalMax(value = "180.0", message = "Longitude inválida")
         Double longitude,
 
+        @NotBlank(message = "O endereço é obrigatório")
+        @Size(max = 255, message = "O endereço deve ter no máximo 255 caracteres")
         String endereco,
 
         @NotBlank(message = "O bairro é obrigatório")

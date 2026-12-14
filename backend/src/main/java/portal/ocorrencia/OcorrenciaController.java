@@ -17,11 +17,20 @@ public class OcorrenciaController {
 
     private final OcorrenciaService ocorrenciaService;
     private final FotoService fotoService;
+    private final GeocodificadorEnderecoService geocodificadorEnderecoService;
 
     public OcorrenciaController(OcorrenciaService ocorrenciaService,
-                                FotoService fotoService) {
+                                FotoService fotoService,
+                                GeocodificadorEnderecoService geocodificadorEnderecoService) {
         this.ocorrenciaService = ocorrenciaService;
         this.fotoService = fotoService;
+        this.geocodificadorEnderecoService = geocodificadorEnderecoService;
+    }
+
+    @GetMapping("/localizar-endereco")
+    public PontoGeocodificadoResponse localizarEndereco(@RequestParam String endereco,
+                                                       @RequestParam(required = false) String bairro) {
+        return geocodificadorEnderecoService.localizar(endereco, bairro);
     }
 
     // POST /api/ocorrencias  ->  registrar uma nova ocorrência

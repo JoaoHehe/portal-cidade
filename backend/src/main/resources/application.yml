@@ -29,9 +29,8 @@ spring:
 app:
   jwt:
     # A "chave secreta" que assina os tokens. Precisa ter 32+ caracteres.
-    # Valor fixo só porque o projeto é fictício; num sistema real
-    # isso fica numa variável de ambiente, NUNCA no código.
-    segredo: troque-este-segredo-por-um-texto-bem-longo-com-mais-de-32-letras
+    # Definido por variável de ambiente para não armazenar a chave no código.
+    segredo: ${APP_JWT_SEGREDO}
     horas-validade: 2
 
   uploads:

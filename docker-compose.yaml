@@ -1,18 +1,42 @@
- # Sobe o banco de dados PostgreSQL para desenvolvimento.
-  services:
-    banco:
-      image: postgres:16
-      container_name: portal-banco
-      environment:
-        # Valores fixos de propósito: é um projeto fictício e local.
-        POSTGRES_DB: portal_cidadao
-        POSTGRES_USER: portal
-        POSTGRES_PASSWORD: portal123
-      ports:
-        - "5432:5432"
-      volumes:
-        # Guarda os dados mesmo se o container for apagado
-        - dados-banco:/var/lib/postgresql/data
+﻿services:
+  banco:
+    image: postgres:16
+    container_name: portal-banco
+    environment:
+      POSTGRES_DB: portal_cidadao
+      POSTGRES_USER: portal
+      POSTGRES_PASSWORD: portal123
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - dados-banco:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portal -d portal_cidadao"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
 
-  volumes:
-    dados-banco:
+  api:
+    build: ./backend
+    container_name: portal-api
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://banco:5432/portal_cidadao
+      APP_JWT_SEGREDO: ${APP_JWT_SEGREDO:?Defina APP_JWT_SEGREDO com pelo menos 32 caracteres}
+    ports:
+      - "127.0.0.1:8081:8081"
+    volumes:
+      - ./uploads:/app/uploads
+    depends_on:
+      banco:
+        condition: service_healthy
+
+  web:
+    build: ./frontend
+    container_name: portal-web
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - api
+
+volumes:
+  dados-banco:

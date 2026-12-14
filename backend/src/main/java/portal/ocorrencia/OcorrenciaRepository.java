@@ -8,6 +8,8 @@ import org.springframework.data.repository.query.Param;
 
 public interface OcorrenciaRepository extends JpaRepository<Ocorrencia, Long> {
 
+    boolean existsByProtocolo(String protocolo);
+
     // O Spring monta o SQL pelo nome: busca as ocorrências de um cidadão,
     // da mais nova para a mais antiga.
     // (cidadao.id → "CidadaoId", criadoEm → "CriadoEm")

@@ -20,7 +20,6 @@ public class FotoController {
         this.fotoService = fotoService;
     }
 
-    // GET /api/fotos/{id}/arquivo  ->  a imagem em si
     @GetMapping("/{id}/arquivo")
     public ResponseEntity<Resource> arquivo(@AuthenticationPrincipal Jwt jwt,
                                             @PathVariable Long id) {
@@ -31,7 +30,6 @@ public class FotoController {
 
         Resource imagem = fotoService.buscarArquivo(id, usuarioId.longValue(), ehFuncionario);
 
-        // Avisa ao navegador qual é o tipo da imagem, pela extensão do arquivo
         String nome = imagem.getFilename();
         MediaType tipo = MediaType.IMAGE_JPEG;
         if (nome != null && nome.endsWith(".png")) {
